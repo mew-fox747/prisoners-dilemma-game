@@ -128,7 +128,7 @@ if not st.session_state.finished:
     st.subheader(f"第 {round_num} 回戦")
 
     # キャラクター表示
-    st.image(assets / "opponent.png")
+    st.image(ASSETS / "opponent.png")
     st.caption("相手")
 
     # 前回の結果と反応
