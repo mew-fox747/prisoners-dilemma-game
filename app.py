@@ -2,6 +2,10 @@
 import streamlit as st
 import random
 
+from pathlib import Path
+
+ASSETS = Path(__file__).parent / "assets"
+
 # ページ設定
 st.set_page_config(
     page_title="囚人のジレンマ",
@@ -72,6 +76,38 @@ if not st.session_state.finished:
     st.progress((st.session_state.round - 1) / 5)
 
     st.subheader(f"第 {st.session_state.round} 回戦")
+
+    col1, col2 = st.columns(2)
+
+with col1:
+    st.image(ASSETS / "player.png")
+    st.caption("あなた")
+
+with col2:
+    st.image(ASSETS / "opponent.png")
+    st.caption("相手")
+
+    def show_dialogue(name, message):
+    st.markdown(
+        f"""
+        <div style="
+            background-color: #252B36;
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 12px 0;
+        ">
+            <b>{name}</b>
+            <p>{message}</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    show_dialogue(
+    "相手",
+    "……俺たち、協力すれば助かるんだよな。"
+)
 
     st.write("あなたの行動を選んでください。")
 
