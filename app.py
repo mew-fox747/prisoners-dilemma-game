@@ -174,19 +174,19 @@ if not st.session_state.finished:
             # 得点計算
             if player == "協力" and cpu == "協力":
                 p, c = 3, 3
-                reaction = "……よかった。お互い協力できたな。"
+                reaction = "ありがとう。話が早くて助かるよ。"
 
             elif player == "協力" and cpu == "裏切り":
                 p, c = 0, 5
-                reaction = "……信じてくれたのに、悪かったな。"
+                reaction = "...ごめんね。君はずっと恨むかもしれないけど、もう一度信じてほしい。"
 
             elif player == "裏切り" and cpu == "協力":
                 p, c = 5, 0
-                reaction = "そうか……俺はお前を信じていたのに。"
+                reaction = "そっか、まぁ...そうだよね。無理言ってごめんね。"
 
             else:
                 p, c = 1, 1
-                reaction = "……結局、お互いを信じられなかったな。"
+                reaction = "...ふふ、僕は好きな距離感だね。お互いが同じ距離の感覚を持つのは。"
 
             # 得点更新
             st.session_state.player_score += p
